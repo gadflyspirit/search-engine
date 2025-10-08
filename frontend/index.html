@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>论文搜索引擎 (arXiv + RAG)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>论文搜索引擎 (arXiv + RAG)</h1>
+        <div class="config">
+            <label>后端 API 基址:</label>
+            <input id="baseUrl" placeholder="http://localhost:8000" />
+            <button id="saveBaseUrl">保存</button>
+        </div>
+
+        <div class="search">
+            <input id="query" placeholder="输入检索问题，例如: LLM long context" />
+            <button id="btnSearch">搜索</button>
+            <button id="btnAsk">问答</button>
+        </div>
+
+        <div class="columns">
+            <div class="col">
+                <h2>检索结果</h2>
+                <ul id="results"></ul>
+            </div>
+            <div class="col">
+                <h2>答案 (带引用)</h2>
+                <div id="answer" class="answer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
