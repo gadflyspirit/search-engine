@@ -7,7 +7,9 @@
     const resultsUl = document.getElementById('results');
     const answerDiv = document.getElementById('answer');
 
-    const defaultBase = localStorage.getItem('apiBase') || 'http://localhost:8000';
+    // 尝试从环境变量或默认值获取API基址
+    const defaultBase = localStorage.getItem('apiBase') ||
+        (window.location.hostname === 'localhost' ? 'http://localhost:8000' : 'https://your-backend-url.herokuapp.com');
     baseUrlInput.value = defaultBase;
 
     saveBaseUrlBtn.addEventListener('click', () => {
