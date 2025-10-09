@@ -1,6 +1,7 @@
 [build]
 	publish = "frontend"
 	command = ""
+	ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF"
 
 # 重定向规则 - 支持单页应用
 [[redirects]]
