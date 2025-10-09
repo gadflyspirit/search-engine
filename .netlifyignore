@@ -1,7 +1,9 @@
 backend/
-requirements.txt
+requirements*.txt
 *.py
 __pycache__/
 *.pyc
 .env
 *.log
+deploy*.bat
+fix*.bat
