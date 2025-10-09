@@ -15,7 +15,7 @@ from langchain_core.prompts import ChatPromptTemplate
 class ArxivDoc:
 	arxiv_id: str
 	title: str
-	authors: list[str]
+	authors: List[str]
 	abstract: str
 	pdf_url: str
 	published: str | None

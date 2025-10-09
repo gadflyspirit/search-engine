@@ -11,7 +11,7 @@ from .llm.provider import build_chat_model
 
 class AskRequest(BaseModel):
 	query: str
-	k: int | None = 5
+	k: int = 5
 
 
 def create_app() -> FastAPI:
@@ -42,8 +42,8 @@ def create_app() -> FastAPI:
 		answer = await rag.ask(query=body.query, k=body.k or 5)
 		return answer
 
-	@app.get("/api/download")
-	async def download(arxiv_id: str | None = None, pdf_url: str | None = None):
+@app.get("/api/download")
+async def download(arxiv_id: str = None, pdf_url: str = None):
 		if not arxiv_id and not pdf_url:
 			raise HTTPException(status_code=400, detail="arxiv_id or pdf_url is required")
 		url = pdf_url or f"https://arxiv.org/pdf/{arxiv_id}.pdf"
