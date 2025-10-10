@@ -3,14 +3,5 @@ services:
     name: paper-search-backend
     env: python
     plan: free
-    buildCommand: "pip install -r requirements.txt"
+    buildCommand: "pip install --upgrade pip && pip install -r requirements.txt"
     startCommand: "python start.py"
-    envVars:
-      - key: OPENAI_API_KEY
-        sync: false
-      - key: LLM_PROVIDER
-        value: openai
-      - key: OPENAI_MODEL
-        value: gpt-4o-mini
-      - key: LLM_TEMPERATURE
-        value: "0.1"
